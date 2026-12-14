@@ -14,10 +14,10 @@ int  backsubst(Matrix *x, Matrix *mat, Matrix *b) {
 	macierz mat - macierz A, ktora opisuje wspolczynniki
 	macierz b - macierz b - wyniki */
 
-	if (mat->r != mat->c || b->r != b->c)
+	if (mat->r != mat->c || x->r != mat->r || x->r != 1 || b->r != mat->r || b->c != 1)
 		return 2;
 
-	for (int i = x->r - 1; i >= 0; i--)
+	for (int i = (x->r - 1); i >= 0; i--)
 	{			
 		double check = mat->data[i][i];
 
@@ -26,7 +26,7 @@ int  backsubst(Matrix *x, Matrix *mat, Matrix *b) {
 			if (mat->data[j][i] != 0)			// jeśli wspolczynnik w danym miejscu jest różny od zera, zostanie do niego sprowadzony
 			{
 				if (check == 0)
-					return 1;
+					return 1;			//program zwraca 1 i konczy dzialanie, bo w przeciwnym przypadku mialby dzielic przez 0
 
 				double dzielnik = mat->data[j][i] / check;
 					
