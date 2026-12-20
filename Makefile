@@ -3,3 +3,5 @@ all:
 
 test: all
 	bin/gauss dane/A dane/b
+test_2: all
+	bin/gauss dane/C dane/d

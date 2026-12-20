@@ -63,14 +63,20 @@ int osobliwosc(Matrix *mat,Matrix *b){
 //s - skalar wiersza O
 //P - wiersz który jest zrównywany do 0
 //O - wiersz którego skalar jest odejmowany od P, tak że mat[wP][wK] - s*mat[wO][kO] = 0
-void odejmij(Matrix * mat, int wP,int kP,int wO,int kO){
+void odejmij(Matrix * mat, Matrix * b, int wP,int kP,int wO,int kO){
     double s;
     s = mat->data[wP][kP]/mat->data[wO][kO];
     printf("%lf\n",s);
+    //W macierzy mat
     for(int j = kP; j < mat->r;j++){
         mat->data[wP][j] -= s * mat->data[wO][j];
     }
+    //W rozszerzeniu, macierz b
+    b->data[wP][0] -= s * b->data[wO][0];
 }
+
+//Wybranie elementu głównego
+//
 
 
 /**
@@ -85,6 +91,7 @@ int eliminate(Matrix *mat, Matrix *b){
 
     //Tworzenie postaci dolnej trójkątnej
     for(int i = 0;i < mat->r;i++){
+        Wybierz_eg(mat,i);
         for(int j = i+1; j < mat->r; j++){
             if(mat->data[j][i] != 0){
                 odejmij(mat,j,i,i,i);
