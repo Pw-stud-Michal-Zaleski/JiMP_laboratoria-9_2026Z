@@ -75,9 +75,43 @@ void odejmij(Matrix * mat, Matrix * b, int wP,int kP,int wO,int kO){
     b->data[wP][0] -= s * b->data[wO][0];
 }
 
-//Wybranie elementu głównego
-//
+//wartosc bezwzgledna
 
+double absolute_value(double a)
+{
+	if (a >= 0)
+		return a;
+	else
+		return a*(-1);
+}
+
+//Wybranie elementu głównego
+
+void el_glowny(Matrix *mat, int n) 
+	//funkcja przyjmuje macierz i rozpatrywaną kolumnę
+{
+	double max_mod = absolute_value(mat->dane[n][n]);
+	int index = n;
+
+	for (int i = n; i < mat->r; i++)
+		if (absolute_value(mat->data[i][n]) > max_mod) { 
+			max_mod = absolute_value(mat->data[i][n]);
+			index = i;
+		}
+
+	/* jeśli moduł wartości [n][n] jest największy, element główny nie zmienia się
+	 * w przeciwnym przypadku następuje zamiana wierszy */
+
+	if (max_mod == absolute_value(mat->data[n][n])
+		return;
+	else
+		for (int i = n; i < mat->c; i++)
+		{ 
+		double tmp = mat->dane[n][i];
+		mat->dane[n][i] = mat->dane[index][i];
+		mat->dane[index][i] = tmp;
+		}
+}
 
 /**
  * Zwraca 0 - elimnacja zakonczona sukcesem
@@ -90,7 +124,7 @@ int eliminate(Matrix *mat, Matrix *b){
     }
 
     //Tworzenie postaci dolnej trójkątnej
-    for(int i = 0;i < mat->r;i++){
+    for(int i = 0;i < mat->r; i++){
         Wybierz_eg(mat,i);
         for(int j = i+1; j < mat->r; j++){
             if(mat->data[j][i] != 0){
