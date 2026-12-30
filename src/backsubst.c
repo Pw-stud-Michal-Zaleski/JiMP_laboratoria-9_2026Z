@@ -1,5 +1,4 @@
 #include "backsubst.h"
-#include <stdio.h>
 
 /**
  * Zwraca 0 - wsteczne podstawienie zakonczone sukcesem
