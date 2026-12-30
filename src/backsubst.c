@@ -1,4 +1,5 @@
 #include "backsubst.h"
+#include <stdio.h>
 
 /**
  * Zwraca 0 - wsteczne podstawienie zakonczone sukcesem
@@ -15,24 +16,25 @@ int  backsubst(Matrix *x, Matrix *mat, Matrix *b) {
 	 macierz mat[r][c] - współczynniki (w main.c nazywana A)
 	 macierz   b[r][1] - wyniki */
 
-	if (mat->r != mat->c || x->r != mat->r || x->r != 1 || b->r != mat->r || b->c != 1)
+	if (mat->r != mat->c || x->r != mat->r || b->r != mat->r || b->c != 1|| x->c != 1)
 		return 2;
+	
 
-	for (int i = (x->r - 1); i >= 0; i--)					/* funkcja zaczyna od ostatniego miejsca w ostatnim wierszu */
+	for (int i = (x->r - 1); i > -1 ; i--)					/* funkcja zaczyna od ostatniego miejsca w ostatnim wierszu */
 	{			
 		double check = mat->data[i][i];
 
-		for (int j = i - 1; j >= 0; j--)
+		for (int j = i - 1; j > -1; j--)
 		{
 			if (mat->data[j][i] != 0)				/* jeśli wspolczynnik w danym miejscu jest różny od zera, zostanie do niego sprowadzony */
 			{							/* w przeciwnym przypadku nie ma potrzeby wprowadzać zmian.*/	
 				if (check == 0)				
 					return 1;				/* funkcja miałaby dzielić przez 0, więc zwraca 1 */
 										 
-				double dzielnik = mat->data[j][i] / check;
+				double dzielnik = -(mat->data[j][i]) / check;
 					
-				mat->data[j][i] =- dzielnik * check;		/* odejmowane jest wykonywane tylko w zakresie komórki [j][i] i macierzy b, ponieważ */
-				b->data[j][0] =- dzielnik * b->data[j][0];	/* wartości na pozostałych miejscach w rzędzie [i] powinny wynosić 0. */
+				mat->data[j][i] += dzielnik * check;		/* odejmowane jest wykonywane tylko w zakresie komórki [j][i] i macierzy b, ponieważ */
+				b->data[j][0] += dzielnik * b->data[i][0];	/* wartości na pozostałych miejscach w rzędzie [i] powinny wynosić 0. */
 			}
 		}
 	}
