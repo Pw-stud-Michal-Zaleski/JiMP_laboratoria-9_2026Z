@@ -66,7 +66,6 @@ int osobliwosc(Matrix *mat,Matrix *b){
 void odejmij(Matrix * mat, Matrix * b,int wP,int kP,int wO,int kO){
     double s;
     s = mat->data[wP][kP]/mat->data[wO][kO];
-    printf("%lf\n",s);
     //W macierzy mat
     for(int j = kP; j < mat->c;j++){
         mat->data[wP][j] -= s * mat->data[wO][j];
